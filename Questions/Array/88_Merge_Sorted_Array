@@ -1,0 +1,34 @@
+// Q :- Merge two sorted arrays into one sorted array.
+
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+void mergeSortedArrays(vector<int>& arr1, int m, const vector<int>& arr2, int n) {
+    int i = m - 1, j = n - 1, k = m + n - 1;
+    while (j >= 0) {
+        if (i >= 0 && arr1[i] > arr2[j])
+            arr1[k--] = arr1[i--];
+        else
+            arr1[k--] = arr2[j--];
+    }
+
+}
+
+int main() {
+    vector<int> arr1 = {1, 3, 5, 0, 0, 0}; // arr1 has enough space to hold elements of arr2
+    vector<int> arr2 = {2, 4, 6};
+    int m = 3; // Number of initialized elements in arr1
+    int n = 3; // Number of elements in arr2
+
+    mergeSortedArrays(arr1, m, arr2, n);
+
+    cout << "Merged array: ";
+    for (int num : arr1) {
+        cout << num << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
